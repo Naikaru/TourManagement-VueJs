@@ -1,0 +1,12 @@
+.gitignore
+.npmignore
+.openapi-generator-ignore
+api.ts
+base.ts
+common.ts
+configuration.ts
+docs/Round.md
+docs/RoundApi.md
+docs/RoundSummary.md
+git_push.sh
+index.ts

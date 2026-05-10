@@ -1,0 +1,281 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Unico Exo API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/round/": {
+      "get": {
+        "tags": [
+          "Round"
+        ],
+        "summary": "Round Get",
+        "operationId": "round_get",
+        "responses": {
+          "200": {
+            "description": "Ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RoundSummary"
+                  },
+                  "type": "array",
+                  "title": "Round Get Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/round/{id}": {
+      "get": {
+        "tags": [
+          "Round"
+        ],
+        "summary": "Round Id Get",
+        "operationId": "round_id_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Round",
+                  "title": "Round Id Get Response"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "text/plain": {
+
+              }
+            },
+            "description": "Not Found"
+          },
+          "400": {
+            "content": {
+              "text/plain": {
+
+              }
+            },
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/round/{id}/track": {
+      "get": {
+        "tags": [
+          "Round"
+        ],
+        "summary": "Round Id Track Get",
+        "operationId": "round_id_track_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ok",
+            "content": {
+              "text/x-google-polyline; precision=6": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "text/plain": {
+
+              }
+            },
+            "description": "Not Found"
+          },
+          "400": {
+            "content": {
+              "text/plain": {
+
+              }
+            },
+            "description": "Bad Request"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Round": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id",
+            "description": "Identifiant de la tournée"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Nom de la tournée"
+          },
+          "driver_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Driver Name",
+            "description": "Nom du chauffeur"
+          },
+          "vehicle_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vehicle Name",
+            "description": "Nom du véhicule"
+          },
+          "duration_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration S",
+            "description": "Durée de la tournée en secondes"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M",
+            "description": "Distance parcourue par la tournée en mètres"
+          },
+          "comment": {
+            "type": "string",
+            "title": "Comment",
+            "description": "Commentaires de fin de tournée"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "comment"
+        ],
+        "title": "Round"
+      },
+      "RoundSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id",
+            "description": "Identifiant de la tournée"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Nom de la tournée"
+          },
+          "driver_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Driver Name",
+            "description": "Nom du chauffeur"
+          },
+          "vehicle_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vehicle Name",
+            "description": "Nom du véhicule"
+          },
+          "duration_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration S",
+            "description": "Durée de la tournée en secondes"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M",
+            "description": "Distance parcourue par la tournée en mètres"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "RoundSummary"
+      }
+    }
+  }
+}

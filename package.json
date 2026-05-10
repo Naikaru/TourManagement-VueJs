@@ -8,10 +8,20 @@
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "build-only": "vite build",
-    "type-check": "vue-tsc --build"
+    "type-check": "vue-tsc --build",
+    "generate:round": "npx openapi-generator-cli generate -g typescript-axios -i https://exo-api.dev.unicofrance.com/openapi.json -o src/services/round-service --additional-properties providedInRoot=true"
   },
   "dependencies": {
-    "vue": "^3.5.32"
+    "@googlemaps/polyline-codec": "^1.0.28",
+    "@openapitools/openapi-generator-cli": "^2.32.0",
+    "@primeuix/themes": "^2.0.3",
+    "@types/leaflet": "^1.9.21",
+    "axios": "^1.16.0",
+    "leaflet": "^1.9.4",
+    "primeicons": "^7.0.0",
+    "primevue": "^4.5.5",
+    "vue": "^3.5.32",
+    "vue-router": "^5.0.6"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.4",
